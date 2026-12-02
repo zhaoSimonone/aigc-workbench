@@ -105,7 +105,7 @@ python3 /path/to/skills/video-inspiration-import/scripts/import_video.py upload 
 
 支持 `https://weixin.qq.com/sph/<id>`，使用本机 `wx_video_download` 桌面代理，按 CPU 架构安装。API 默认 `127.0.0.1:2022`，HTTPS 代理端口 `2023`，`--wx-agent` 可改 API 地址。微信需登录，系统代理指向代理端口且根证书受信任。
 
-必须从微信「文件传输助手」的消息气泡打开视频号页，不能从搜索框的「访问网页」打开。发送消息需要用户授权。优先使用桌面工具；气泡定位用 `scripts/weixin_bubble.py --kind green`（也支持 `auto/white`），不写死坐标。连接后 `/api/scraper/platform/status` 的 `wxchannels:page` 应为 available；未连接则停。激活一次后复用页面，通过 `/api/scraper/fetch` 串行处理后续链接，不反复操作 GUI。
+必须从微信「文件传输助手」的消息气泡打开视频号页，不能从搜索框的「访问网页」打开。发送消息需要用户授权。**链接只允许发到「文件传输助手」或「Simonone」两个会话，其它会话一律不发**（2026-12-02 因窗口移位导致误发到「平安养老潘文君」，只能撤回，对方看到的是「撤回了一条消息」）。微信窗口的位置和尺寸会变，输入框与气泡坐标必须按当次读到的窗口矩形换算，不得复用历史坐标；粘贴发送前先截图确认会话标题是允许的两个之一，确认后再粘贴发送。优先使用桌面工具；气泡定位用 `scripts/weixin_bubble.py --kind green`（也支持 `auto/white`），不写死坐标。连接后 `/api/scraper/platform/status` 的 `wxchannels:page` 应为 available；未连接则停。激活一次后复用页面，通过 `/api/scraper/fetch` 串行处理后续链接，不反复操作 GUI。
 
 ```bash
 python3 /path/to/skills/video-inspiration-import/scripts/import_video.py prepare \
