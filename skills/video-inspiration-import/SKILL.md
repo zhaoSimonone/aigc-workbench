@@ -62,6 +62,7 @@ description: Download Instagram Reel/post, TikTok and WeChat Channels videos ser
 2. 查节点域名是否还能解析。订阅过期时节点域名会只剩 SOA 记录、没有 A 记录，客户端仍在本地配置里「显示」节点名，所以 API 里 `now=` 看着正常，实际全网断。
 3. 修复用「重拉订阅 + 最小化替换」：重新拉 `sub_url.txt` 的订阅，保留本地 `mixed-port`/`dns`/`rules`/策略组结构，只换 `proxies`，旧配置先备份成 `config.yaml.bak-<时间戳>-pre-subrefresh`，再 `PUT /configs` 热重载。
 4. 订阅可能会改节点名（如「云优化」→「大厂优化」）而端口不变。**改名前先确认端口对应关系，保持同一区域出口**，不要因为名字对不上就随手换到别区域。
+5. **节点域名会独立于「套餐到期日」轮换**：2026-12-05 与 2026-12-08 两次全网断，订阅里写的「套餐到期：2026-12-27」还没到，节点域名却已无 A 记录（`harborkite.click` → `quillgate.top`）。所以不要等到期日，**每次任务开头先做一次「与平台无关的站点连通性测试」**（example.com 即可），不通就按上面 2→3 步走，别先怀疑账号或平台。
 
 ## 共享 pacing 锁被占用不是错误
 
